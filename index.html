@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meus Trabalhos</title>
+    <link rel="icon" href="assets/icon/favicon.ico" type="image/png" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <!-- Font Awesome para ícones -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+        color: #e0e0e0;
+        font-family: "Consolas", "Courier New", monospace;
+        display: flex;
+        flex-direction: column; /* Permite que o conteúdo se empilhe verticalmente */
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh; /* Ocupa a altura mínima da viewport */
+        margin: 0;
+        padding: 20px 0; /* Adiciona padding vertical para telas pequenas */
+        box-sizing: border-box; /* Garante que o padding seja incluído na altura/largura total */
+        /* Removido: overflow: hidden; para permitir a rolagem */
+      }
+
+      body::before {
+        content: "";
+        position: fixed; /* O efeito de fundo fica fixo ao rolar */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(
+            circle at center,
+            rgba(174, 0, 255, 0.05) 1px,
+            transparent 1px
+          ),
+          radial-gradient(
+            circle at center,
+            rgba(174, 0, 255, 0.05) 1px,
+            transparent 1px
+          );
+        background-size: 20px 20px;
+        background-position: 0 0, 10px 10px;
+        opacity: 0.1;
+        pointer-events: none;
+        animation: backgroundShift 60s linear infinite;
+        z-index: -1; /* Garante que o fundo fique atrás do conteúdo */
+      }
+
+      @keyframes backgroundShift {
+        from {
+          background-position: 0 0, 10px 10px;
+        }
+        to {
+          background-position: 100% 100%, 110% 110%;
+        }
+      }
+
+      .linktree-container {
+        background-color: rgba(28, 28, 28, 0.95);
+        border-radius: 8px;
+        box-shadow: 0 0 40px rgba(174, 0, 255, 0.6);
+        padding: 40px;
+        max-width: 450px;
+        width: 90%; /* Responsividade do Bootstrap */
+        text-align: center;
+        border: 1px solid rgba(174, 0, 255, 0.3);
+        position: relative;
+        z-index: 1;
+        animation: fadeIn 1s ease-out;
+        margin: auto; /* Centraliza horizontalmente e permite espaçamento vertical se necessário */
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .profile-pic {
+        width: 130px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #be79df;
+        margin-bottom: 25px;
+        box-shadow: 0 0 15px rgba(174, 0, 255, 0.8);
+      }
+
+      h1 {
+        color: #be79df;
+        margin-bottom: 30px;
+        text-shadow: 0 0 8px rgba(174, 0, 255, 0.7);
+        font-size: 2.2em;
+      }
+
+      .link-button {
+        display: block;
+        width: 100%;
+        padding: 18px;
+        margin-bottom: 18px;
+        border-radius: 5px;
+        font-size: 1.2em;
+        font-weight: bold;
+        background-color: #2c2c2c;
+        color: #e0e0e0;
+        border: 1px solid #4a4a4a;
+        text-decoration: none;
+        box-shadow: 0 0 10px rgba(174, 0, 255, 0.2);
+        transition: all 0.3s ease-in-out;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .link-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: all 0.5s ease;
+      }
+
+      .link-button:hover::before {
+        left: 100%;
+      }
+
+      .link-button:hover {
+        background-color: #a854d9;
+        color: #ffffff;
+        border-color: #be79df;
+        box-shadow: 0 0 20px rgba(174, 0, 255, 0.8),
+          0 0 40px rgba(174, 0, 255, 0.4);
+        transform: translateY(-4px) scale(1.02);
+      }
+      .link-button i {
+        margin-right: 12px;
+        color: #be79df;
+        transition: color 0.3s ease-in-out;
+      }
+      .link-button:hover i {
+        color: #ffffff;
+      }
+
+      .social-icons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap; /* Permite que os ícones quebrem a linha em telas menores */
+      }
+      .social-icons a {
+        color: #be79df;
+        font-size: 2.2em;
+        transition: color 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+        text-shadow: 0 0 10px rgba(174, 0, 255, 0.5);
+        margin-bottom: 10px; /* Adiciona espaçamento vertical para ícones quebrando a linha */
+      }
+      .social-icons a:hover {
+        color: #ffffff;
+        transform: translateY(-5px) scale(1.1);
+        text-shadow: 0 0 15px #ffffff, 0 0 25px rgba(174, 0, 255, 1);
+      }
+
+      footer {
+        margin-top: 40px;
+        font-size: 0.85em;
+        color: #888888;
+        text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Media Queries para responsividade em telas menores */
+      @media (max-width: 576px) {
+        /* Para celulares (Bootstrap 'sm' breakpoint) */
+        .linktree-container {
+          padding: 25px; /* Reduz o padding para economizar espaço */
+        }
+        .profile-pic {
+          width: 100px;
+          height: 100px;
+          margin-bottom: 20px;
+        }
+        h1 {
+          font-size: 1.8em; /* Título um pouco menor */
+          margin-bottom: 25px;
+        }
+        .link-button {
+          padding: 14px; /* Botões um pouco menores */
+          font-size: 1em;
+          margin-bottom: 14px;
+        }
+        .link-button i {
+          margin-right: 8px;
+        }
+        .social-icons {
+          gap: 15px; /* Diminui o espaçamento entre ícones */
+        }
+        .social-icons a {
+          font-size: 1.8em; /* Ícones sociais um pouco menores */
+        }
+        footer {
+          margin-top: 30px;
+          font-size: 0.8em;
+        }
+      }
+
+      @media (max-width: 380px) {
+        /* Para celulares muito pequenos */
+        .linktree-container {
+          padding: 20px;
+        }
+        .profile-pic {
+          width: 80px;
+          height: 80px;
+        }
+        h1 {
+          font-size: 1.5em;
+        }
+        .link-button {
+          font-size: 0.9em;
+        }
+        .social-icons {
+          gap: 10px;
+        }
+        .social-icons a {
+          font-size: 1.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="linktree-container">
+      <!-- Foto de Perfil (Placeholder com tema cyberpunk) -->
+      <img
+        src="assets/img/PERFIL.png"
+        alt="Sua Foto de Perfil"
+        class="profile-pic img-fluid"
+      />
+
+      <!-- Nome/Título -->
+      <h1 class="h3">Bruno Reis</h1>
+
+      <!-- Botões de Links -->
+      <div class="d-grid gap-3">
+        <a
+          href="https://www.behance.net/brunosantanareis"
+          target="_blank"
+          class="link-button"
+        >
+          <i class="fab fa-behance"></i> Portfólio
+        </a>
+        <a
+          href="https://github.com/thevigillant"
+          target="_blank"
+          class="link-button"
+        >
+          <i class="fab fa-github"></i> Projetos
+        </a>
+        <!-- <a
+          href="https://tiktok.com/@seutiktok"
+          target="_blank"
+          class="link-button"
+        >
+          <i class="fab fa-tiktok"></i> Vídeos Sintéticos
+        </a>
+        <a
+          href="https://youtube.com/seucanal"
+          target="_blank"
+          class="link-button"
+        >
+          <i class="fab fa-youtube"></i> Transmissões Ao Vivo
+        </a> -->
+        <a
+          href="https://www.linkedin.com/in/probrunoreis/"
+          target="_blank"
+          class="link-button"
+        >
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <!-- <a
+          href="mailto:seuemail@exemplo.com"
+          target="_blank"
+          class="link-button"
+        >
+          <i class="fas fa-envelope-open-text"></i> Email Criptografado
+        </a>
+      </div> -->
+
+      <!-- Ícones de Redes Sociais -->
+      <div class="social-icons">
+       
+        <a
+          href="https://www.instagram.com/probrunoreis/"
+          target="_blank"
+          aria-label="Instagram"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <!-- <a
+          href="https://github.com/seugithub"
+          target="_blank"
+          aria-label="GitHub"
+          ><i class="fas fa-envelope"></i
+        ></a> -->
+        <!-- <a
+          href="https://discord.gg/seu-servidor"
+          target="_blank"
+          aria-label="Discord"
+          ><i class="fab fa-discord "></i
+        ></a> -->
+        <a
+          href="https://wa.me/553491913336"
+          target="_blank"
+          aria-label="Whatsapp"
+          ><i class="fab fa-whatsapp"></i
+        ></a>
+      </div>
+
+      <!-- Rodapé -->
+      <footer>// SYSTEM LOG // CREATOR: ONLINE</footer>
+    </div>
+
+    <!-- Bootstrap JS (bundle inclui Popper) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
